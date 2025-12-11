@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meals Dashboard</title>
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
+        body { min-height: 100vh; background: linear-gradient(to bottom right, #f5f3ff, #eff6ff); padding: 20px; padding-bottom: 70px; }
+        .container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+
+        h1 { font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 10px; }
+        #date { font-size: 1rem; color: #6b7280; margin-bottom: 20px; text-align: center; }
+
+        .card { background: white; padding: 20px; border-radius: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .total-cal h2 { font-size: 2rem; margin-bottom: 5px; }
+
+        .meal-item {
+            display: flex; justify-content: space-between; align-items: center;
+            background: #f9f9f9; padding: 10px; border-radius: 15px; margin-bottom: 10px;
+        }
+
+        .trash-btn { background: none; border: none; cursor: pointer; color: #888; font-size: 1rem; }
+        .trash-btn:hover { color: red; }
+
+        .add-btn, .submit-btn {
+            width: 100%; padding: 15px; margin-bottom: 10px;
+            font-size: 1rem; font-weight: 600;
+            border-radius: 20px; cursor: pointer;
+        }
+
+        form { display: none; flex-direction: column; gap: 15px; }
+        input, select { padding: 10px; border-radius: 10px; border: 1px solid #ccc; width: 100%; }
+        
+        .submit-btn { background: #7c3aed; color: white; border: none; }
+
+         /* Bottom navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            z-index: 10;
+        }
+        .bottom-nav button {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 8px 12px;
+            transition: 0.2s;
+        }
+        .bottom-nav button:hover {
+            color: #8b5cf6;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Meals</h1>
+        <div id="date"></div>
+
+        <!-- Total calories from backend -->
+        <div class="card total-cal">
+            <h2>{{ meals|sum(attribute='calories') }}</h2>
+            <p>Total Calories</p>
+        </div>
+
+        <button class="add-btn" id="showFormBtn">+ Add Meal</button>
+
+        <form id="mealForm" method="POST" action="{{ url_for('meals.meals') }}">
+            <label>Food Name</label>
+            <input type="text" name="food_name" id="foodInput" placeholder="e.g. banana, chicken breast" required>
+
+            <div class="form-row">
+                <div>
+                    <label>Calories</label>
+                    <input type="number" id="calories" disabled>
+                </div>
+                <div>
+                    <label>Protein (g)</label>
+                    <input type="number" id="protein" disabled>
+                </div>
+                <div>
+                    <label>Carbs (g)</label>
+                    <input type="number" id="carbs" disabled>
+                </div>
+                <div>
+                    <label>Fats (g)</label>
+                    <input type="number" id="fats" disabled>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">Add Meal</button>
+        </form>
+
+        <!-- Meal List -->
+        <div>
+            {% for meal in meals %}
+                <div class="meal-item">
+                    <div>
+                        <strong>{{ meal.meal_type }}</strong> - {{ meal.calories }} kcal
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Nutrition Database for JavaScript -->
+    <script>
+        const FOOD_DB = {{ food_db | tojson }};
+
+        document.getElementById("showFormBtn").onclick = () => {
+            const form = document.getElementById("mealForm");
+            form.style.display = form.style.display === "flex" ? "none" : "flex";
+        };
+
+        document.getElementById("foodInput").addEventListener("input", function() {
+            let food = this.value.toLowerCase().replace(" ", "_");
+
+            if (FOOD_DB[food]) {
+                document.getElementById("calories").value = FOOD_DB[food].calories;
+                document.getElementById("protein").value = FOOD_DB[food].protein;
+                document.getElementById("carbs").value = FOOD_DB[food].carbs;
+                document.getElementById("fats").value = FOOD_DB[food].fats;
+            }
+        });
+
+        // Set date
+        document.getElementById("date").textContent =
+            new Date().toLocaleDateString("en-GB", { weekday: "long", month: "long", day: "numeric" });
+    </script>
+    <div class="bottom-nav">
+    <a href="{{ url_for('dashboard.dashboard') }}"><button>Dashboard</button></a>
+    <a href="{{ url_for('meals.meals') }}"><button>Meals</button></a>
+    <a href="{{ url_for('workouts.workouts') }}"><button>Workouts</button></a>
+    <a href="{{ url_for('converter.converter') }}"><button>Converter</button></a>
+</div>
+
+</body>
+</html>

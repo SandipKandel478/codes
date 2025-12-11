@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fitness Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Poppins", sans-serif;
+            background: linear-gradient(to bottom right, #f5f3ff, #eff6ff);
+            min-height: 100vh;
+            color: #333;
+            padding-bottom: 70px;
+        }
+
+        .dashboard {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .greeting {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .greeting h1 {
+            font-size: 2.5rem;
+            margin: 0;
+            color: #1f2937;
+        }
+
+        .greeting p {
+            color: #6b7280;
+            font-size: 1.1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        /* Progress ring */
+        .progress-ring {
+            position: relative;
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 20px;
+        }
+        .progress-ring svg {
+            transform: rotate(-90deg);
+        }
+        .progress-ring circle {
+            transition: stroke-dashoffset 1s ease-out;
+        }
+        .progress-ring-value {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #111827;
+        }
+        .progress-ring-value .number {
+            font-size: 2rem;
+            font-weight: bold;
+        }
+        .progress-ring-value .text {
+            font-size: 0.8rem;
+            color: #6b7280;
+        }
+
+        .net-calories {
+            font-size: 0.9rem;
+            color: #6b7280;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* Stat cards grid */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 0.6s ease forwards;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+        .icon-box {
+            width: 48px;
+            height: 48px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+        .icon-box img {
+            width: 24px;
+            height: 24px;
+            filter: brightness(0) invert(1);
+        }
+        .label {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin-bottom: 4px;
+            font-weight: 500;
+        }
+        .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+        }
+        .unit {
+            font-size: 1rem;
+            color: #6b7280;
+            margin-left: 4px;
+        }
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Quick add buttons */
+        .quick-add {
+            margin-top: 40px;
+        }
+        .quick-add button {
+            display: block;
+            width: 100%;
+            background: linear-gradient(to right, #8b5cf6, #ec4899);
+            border: none;
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition: opacity 0.2s;
+        }
+        .quick-add button:hover {
+            opacity: 0.9;
+        }
+        .meal-form,
+        .workout-form {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .meal-form input,
+        .workout-form input {
+            width: 48%;
+            padding: 10px;
+            margin: 5px 1%;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+        .meal-form button,
+        .workout-form button {
+            display: block;
+            width: 100%;
+            margin-top: 10px;
+            padding: 12px;
+            background: #22c55e;
+            color: white;
+            font-weight: 500;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        .meal-form button:hover,
+        .workout-form button:hover {
+            background: #16a34a;
+        }
+
+        /* Bottom navigation */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            z-index: 10;
+        }
+        .bottom-nav button {
+            background: none;
+            border: none;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            padding: 8px 12px;
+            transition: 0.2s;
+        }
+        .bottom-nav button:hover {
+            color: #8b5cf6;
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="greeting">
+            <h1 id="username">Hey, Champion! 👋</h1>
+            <p id="date"></p>
+        </div>
+
+        <div class="card">
+            <div class="progress-ring" id="progressRingContainer">
+                <svg width="140" height="140">
+                    <circle cx="70" cy="70" r="58" stroke="rgba(0,0,0,0.1)" stroke-width="12" fill="none"></circle>
+                    <circle id="progressBar" cx="70" cy="70" r="58" stroke="#8b5cf6" stroke-width="12" fill="none" stroke-linecap="round"></circle>
+                </svg>
+                <div class="progress-ring-value">
+                    <div class="number" id="progressValue">0</div>
+                    <div class="text" id="progressText">of goal</div>
+                </div>
+            </div>
+            <div class="net-calories">NET CALORIES</div>
+            <div id="calorieSummary">0 eaten - 0 burned</div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-card">
+                <div class="icon-box" style="background: linear-gradient(to bottom right, #a78bfa, #ec4899);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" alt="protein" />
+                </div>
+                <div class="label">Protein</div>
+                <div class="value" id="protein">0<span class="unit">g</span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon-box" style="background: linear-gradient(to bottom right, #34d399, #059669);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3081/3081995.png" alt="carbs" />
+                </div>
+                <div class="label">Carbs</div>
+                <div class="value" id="carbs">0<span class="unit">g</span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon-box" style="background: linear-gradient(to bottom right, #fbbf24, #f59e0b);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1864/1864593.png" alt="fats" />
+                </div>
+                <div class="label">Fats</div>
+                <div class="value" id="fats">0<span class="unit">g</span></div>
+            </div>
+
+            <div class="stat-card">
+                <div class="icon-box" style="background: linear-gradient(to bottom right, #60a5fa, #2563eb);">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2620/2620603.png" alt="workouts" />
+                </div>
+                <div class="label">Workouts</div>
+                <div class="value" id="workouts">0<span class="unit"> done</span></div>
+            </div>
+        </div>
+
+        <div class="quick-add">
+            <button id="showMealFormBtn">Add Quick Meal 🍎</button>
+            <div class="meal-form" id="mealForm">
+                <input type="text" id="mealName" placeholder="Meal Name" required />
+                <input type="number" id="mealCalories" placeholder="Calories" required />
+                <input type="number" id="mealProtein" placeholder="Protein (g)" required />
+                <input type="number" id="mealCarbs" placeholder="Carbs (g)" required />
+                <input type="number" id="mealFats" placeholder="Fats (g)" required />
+                <button id="submitMealBtn">Add Meal</button>
+                <div class="meal-message" id="mealMessage"></div>
+            </div>
+
+            <button id="showWorkoutFormBtn">Add Quick Workout 💪</button>
+            <div class="workout-form" id="workoutForm">
+                <input type="text" id="workoutName" placeholder="Workout Name" required />
+                <input type="number" id="workoutMinutes" placeholder="Minutes" required />
+                <input type="number" id="caloriesBurned" placeholder="Calories Burned" required />
+                <button id="submitWorkoutBtn">Add Workout</button>
+                <div class="workout-message" id="workoutMessage"></div>
+            </div>
+        </div>
+    </div>
+
+   <div class="bottom-nav">
+    <a href="{{ url_for('dashboard.dashboard') }}"><button>Dashboard</button></a>
+    <a href="{{ url_for('meals.meals') }}"><button>Meals</button></a>
+    <a href="{{ url_for('workouts.workouts') }}"><button>Workouts</button></a>
+    <a href="{{ url_for('converter.converter') }}"><button>Converter</button></a>
+</div>
+
+    <script>
+        const radius = 58;
+        const circumference = 2 * Math.PI * radius;
+        const progressBar = document.getElementById("progressBar");
+        progressBar.style.strokeDasharray = circumference;
+
+        function setProgress(value, max) {
+            const percent = Math.min(value / max, 1);
+            const offset = circumference - percent * circumference;
+            progressBar.style.strokeDashoffset = offset;
+            document.getElementById("progressValue").textContent = Math.round(value);
+            document.getElementById("progressText").textContent = `of ${max}`;
+        }
+        
+        // Helper function to get the current date string (YYYY-MM-DD)
+        function getTodayDateString() {
+            return new Date().toISOString().slice(0, 10);
+        }
+
+        // Default structure for a new day/user
+        const DEFAULT_DATA = {
+            stats: {
+                total_protein: 0,
+                total_carbs: 0,
+                total_fats: 0,
+                calories_consumed: 0,
+                calories_burned: 0,
+                workouts_count: 0,
+                daily_goal: 2000
+            },
+            meals: [],
+            workouts: [],
+            last_save_date: getTodayDateString() // Track the date
+        };
+
+        // --- Daily Reset Logic ---
+        let data = JSON.parse(localStorage.getItem("fitnessData")) || DEFAULT_DATA;
+        const todayDate = getTodayDateString();
+        
+        // Ensure stats object is available even if old data exists
+        data.stats = data.stats || {};
+
+        if (data.last_save_date !== todayDate) {
+            console.log("New day detected! Resetting daily stats.");
+            
+            // 1. Get the persistent goal
+            const oldGoal = data.stats.daily_goal || 2000;
+            
+            // 2. Create a fresh data object for the new day
+            data = DEFAULT_DATA;
+            data.stats.daily_goal = oldGoal;
+            
+            // 3. Update the last save date to today
+            data.last_save_date = todayDate;
+            
+            // 4. Save the reset state immediately so other pages see it
+            localStorage.setItem("fitnessData", JSON.stringify(data));
+        }
+        // --- End Daily Reset Logic ---
+
+        // Meal form toggle
+        document.getElementById("showMealFormBtn").onclick = () => {
+            const form = document.getElementById("mealForm");
+            form.style.display = form.style.display === "block" ? "none" : "block";
+        };
+
+        // Workout form toggle
+        document.getElementById("showWorkoutFormBtn").onclick = () => {
+            const form = document.getElementById("workoutForm");
+            form.style.display = form.style.display === "block" ? "none" : "block";
+        };
+
+        // Add Meal (Quick Add)
+        document.getElementById("submitMealBtn").onclick = () => {
+            const name = document.getElementById("mealName").value.trim();
+            const calories = +document.getElementById("mealCalories").value;
+            const protein = +document.getElementById("mealProtein").value || 0;
+            const carbs = +document.getElementById("mealCarbs").value || 0;
+            const fats = +document.getElementById("mealFats").value || 0;
+
+            if (!name || isNaN(calories) || calories <= 0) return alert("Please fill in a valid Meal Name and Calories!");
+
+            data.meals.push({ name, calories, protein, carbs, fats });
+            
+            // Update ALL stats from the Quick Add form
+            data.stats.calories_consumed += calories;
+            data.stats.total_protein += protein;
+            data.stats.total_carbs += carbs;
+            data.stats.total_fats += fats;
+            
+            // Update the last save date
+            data.last_save_date = getTodayDateString();
+
+            localStorage.setItem("fitnessData", JSON.stringify(data));
+
+            updateStats();
+            document.getElementById("mealMessage").textContent = `${name} added! ✅`;
+            // Clear inputs
+            document.getElementById("mealName").value = '';
+            document.getElementById("mealCalories").value = '';
+            document.getElementById("mealProtein").value = '';
+            document.getElementById("mealCarbs").value = '';
+            document.getElementById("mealFats").value = '';
+        };
+
+        // Add Workout
+        document.getElementById("submitWorkoutBtn").onclick = () => {
+            const name = document.getElementById("workoutName").value.trim();
+            const minutes = +document.getElementById("workoutMinutes").value;
+            const burned = +document.getElementById("caloriesBurned").value;
+
+            if (!name || isNaN(minutes) || minutes <= 0 || isNaN(burned) || burned <= 0) return alert("Please fill in all valid fields!");
+
+            data.workouts.push({ name, minutes, burned });
+            data.stats.workouts_count += 1;
+            data.stats.calories_burned += burned;
+            
+            // Update the last save date
+            data.last_save_date = getTodayDateString();
+
+            localStorage.setItem("fitnessData", JSON.stringify(data));
+
+            updateStats();
+            document.getElementById("workoutMessage").textContent = `${name} workout added! 💪`;
+        };
+
+        function updateStats() {
+            // Read from the (potentially reset) data object
+            const consumed = data.stats.calories_consumed || 0;
+            const burned = data.stats.calories_burned || 0;
+            const protein = data.stats.total_protein || 0;
+            const carbs = data.stats.total_carbs || 0;
+            const fats = data.stats.total_fats || 0;
+            const workouts = data.stats.workouts_count || 0;
+            const goal = data.stats.daily_goal || 2000;
+
+
+            document.getElementById("calorieSummary").textContent =
+                `${consumed} eaten - ${burned} burned`;
+            document.getElementById("protein").innerHTML = `${protein}<span class="unit">g</span>`;
+            document.getElementById("carbs").innerHTML = `${carbs}<span class="unit">g</span>`;
+            document.getElementById("fats").innerHTML = `${fats}<span class="unit">g</span>`;
+            document.getElementById("workouts").innerHTML = `${workouts}<span class="unit"> done</span>`;
+
+            const net = consumed - burned;
+            setProgress(net, goal);
+        }
+
+        const todayDisplay = new Date().toLocaleDateString("en-GB", {
+            weekday: "long", month: "long", day: "numeric"
+        });
+        document.getElementById("date").textContent = todayDisplay;
+
+        updateStats();
+    </script>
+</body>
+</html>

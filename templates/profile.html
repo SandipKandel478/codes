@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 40px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin-top: 4px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #6e8efb;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5a7af0;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .back-link a {
+            text-decoration: none;
+            color: #6e8efb;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Your Profile</h1>
+
+<div class="container">
+    <!-- IMPORTANT: Add form action to submit to backend -->
+    <form action="{{ url_for('profile.profile') }}" method="POST">
+
+        <label>Name:</label>
+        <input type="text" name="name" value="{{ current_user.name }}" required>
+
+        <label>Age:</label>
+        <input type="number" name="age" value="{{ current_user.age }}" required>
+
+        <label>Weight (kg):</label>
+        <input type="number" name="weight" step="0.1" value="{{ current_user.weight }}" required>
+
+        <label>Height (cm):</label>
+        <input type="number" name="height" step="0.1" value="{{ current_user.height }}" required>
+
+        <label>Daily Calorie Goal:</label>
+        <input type="number" name="daily_calorie_goal" value="{{ current_user.daily_calorie_goal }}" required>
+
+        <button type="submit">Save Changes</button>
+    </form>
+
+    <div class="back-link">
+        <a href="{{ url_for('dashboard.dashboard') }}">← Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

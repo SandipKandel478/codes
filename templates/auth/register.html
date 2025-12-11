@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Registration</title>
+</head>
+<body>
+
+<style>
+/* Your same CSS – unchanged */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, Helvetica, sans-serif; }
+
+body {
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.register-container {
+    background: #fff;
+    width: 380px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.register-container h2 {
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.input-box {
+    position: relative;
+    width: 100%;
+    margin: 20px 0;
+}
+
+.input-box input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 5px;
+    border: 1px solid #aaa;
+    font-size: 16px;
+}
+
+.input-box label {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    color: #777;
+    transition: 0.3s;
+    pointer-events: none;
+}
+
+.input-box input:focus + label,
+.input-box input:valid + label {
+    top: -10px;
+    left: 10px;
+    font-size: 12px;
+    padding: 0 4px;
+    background: #fff;
+    color: #ff6b81;
+}
+
+.btn {
+    width: 100%;
+    padding: 12px;
+    background: #ff6b81;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn:hover { background: #ff4d68; }
+
+.login-text { margin-top: 15px; }
+</style>
+
+<div class="register-container">
+<h2>Create Account</h2>
+
+<form action="{{ url_for('auth.register') }}" method="POST">
+
+    <div class="input-box">
+        <input type="text" name="name" required />
+        <label>Full Name</label>
+    </div>
+
+    <div class="input-box">
+        <input type="email" name="email" required />
+        <label>Email</label>
+    </div>
+
+    <div class="input-box">
+        <input type="password" name="password" required />
+        <label>Password</label>
+    </div>
+
+    <div class="input-box">
+        <input type="number" name="age" required min="1" />
+        <label>Age</label>
+    </div>
+
+    <div class="input-box">
+        <input type="number" name="weight" step="0.1" required />
+        <label>Weight (kg)</label>
+    </div>
+
+    <div class="input-box">
+        <input type="number" name="height" step="0.1" required />
+        <label>Height (cm)</label>
+    </div>
+
+    <div class="input-box">
+        <input type="number" name="daily_calorie_goal" required />
+        <label>Daily Calorie Goal</label>
+    </div>
+
+    <button class="btn" type="submit">Register</button>
+
+    <p class="login-text">
+        Already have an account?
+        <a href="{{ url_for('auth.login') }}">Login</a>
+    </p>
+
+</form>
+</div>
+
+</body>
+</html>

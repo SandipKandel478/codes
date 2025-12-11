@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AuraFit</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">AuraFit</div>
+    {% if current_user.is_authenticated %}
+    <ul class="nav-links">
+      <li><a href="{{ url_for('dashboard.home') }}">Dashboard</a></li>
+      <li><a href="{{ url_for('meals.list_meals') }}">Meals</a></li>
+      <li><a href="{{ url_for('workouts.list_workouts') }}">Workouts</a></li>
+      <li><a href="{{ url_for('converter.converter') }}">Converter</a></li>
+      <li><a href="{{ url_for('auth.logout') }}">Logout</a></li>
+    </ul>
+    {% endif %}
+  </nav>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+  {% extends "base.html" %}
+{% block content %}
+<div class="card auth-card">
+  <h2>Login</h2>
+  <form method="POST">
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Password</label>
+    <input type="password" name="password" required>
+
+    <button type="submit">Login</button>
+  </form>
+  <p>No account? <a href="{{ url_for('auth.register') }}">Register here</a></p>
+</div>
+{% endblock %}
+{% extends "base.html" %}
+{% block content %}
+<div class="card auth-card">
+  <h2>Register</h2>
+  <form method="POST">
+    <label>Username</label>
+    <input type="text" name="username" required>
+
+    <label>Email</label>
+    <input type="email" name="email" required>
+
+    <label>Password</label>
+    <input type="password" name="password" required>
+
+    <label>Confirm Password</label>
+    <input type="password" name="confirm" required>
+
+    <button type="submit">Create Account</button>
+  </form>
+  <p>Already have an account? <a href="{{ url_for('auth.login') }}">Login here</a></p>
+</div>
+{% endblock %}
+
+</body>
+</html>
