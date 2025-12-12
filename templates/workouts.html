@@ -1,189 +1,239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Workouts</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workouts</title>
 
-    <style>
-        * { box-sizing: border-box; }
-        body {
-            font-family: "Poppins", sans-serif;
-            margin: 0;
-            background: linear-gradient(to bottom right, #f5f3ff, #eff6ff);
-            padding-bottom: 70px;
-        }
-        .container { max-width: 900px; margin: 0 auto; padding: 24px; }
-        h1 { text-align: center; font-size: 2rem; font-weight: 700; }
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+}
 
-        .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 20px 0; }
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #dbeafe, #fce7f3, #ecfeff);
+    padding: 20px;
+    padding-bottom: 90px;
+    color: #1f2937;
+}
 
-        .stat-card {
-            background: white;
-            padding: 20px;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-        }
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 80px auto 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
 
-        .button {
-            width: 100%; padding: 14px; font-weight: 600;
-            border: 1px solid #ccc; border-radius: 16px; background: white;
-            cursor: pointer; margin-bottom: 15px;
-        }
+/* Header */
+h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    text-align: center;
+}
+#date {
+    text-align: center;
+    color: #6b7280;
+}
 
-        .form-container {
-            background: white; padding: 20px; border-radius: 20px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            display: none; margin-bottom: 20px;
-        }
+/* Cards */
+.card {
+    background: white;
+    border-radius: 26px;
+    padding: 26px;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.1);
+}
 
-        .form-group { margin-bottom: 15px; }
-        input, select { padding: 10px; border-radius: 10px; width: 100%; }
+/* Buttons */
+.add-btn, .submit-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
 
-        .add-btn {
-            width: 100%; padding: 12px; background: #8b5cf6; color: white;
-            border-radius: 12px; cursor: pointer; border: none;
-        }
+.add-btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+}
 
-        .workout-card {
-            background: white; padding: 18px; border-radius: 18px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-            margin-bottom: 16px; position: relative;
-        }
+.submit-btn {
+    background: #22c55e;
+    color: white;
+}
 
-        .delete-btn {
-            position: absolute; right: 16px; top: 16px;
-            background: none; border: none; cursor: pointer;
-            color: #777; font-size: 18px;
-        }
+/* Form */
+form {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+}
+input, select {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    font-size: 0.95rem;
+}
 
-        .delete-btn:hover { color: red; }
+/* Workout list */
+.workout-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9fafb;
+    padding: 14px 18px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
 
-        .bottom-nav {
-            position: fixed; bottom: 0; left: 0; width: 100%;
-            background: white; display: flex; justify-content: space-around;
-            padding: 10px; border-top-left-radius: 20px; border-top-right-radius: 20px;
-        }
-         /* Bottom navigation */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: #fff;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 0;
-            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
-            border-top-left-radius: 20px;
-            border-top-right-radius: 20px;
-            z-index: 10;
-        }
-        .bottom-nav button {
-            background: none;
-            border: none;
-            font-size: 1rem;
-            font-weight: 500;
-            color: #6b7280;
-            cursor: pointer;
-            padding: 8px 12px;
-            transition: 0.2s;
-        }
-        .bottom-nav button:hover {
-            color: #8b5cf6;
-        }
-    </style>
+.workout-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
 
-    <script>
-        function toggleForm() {
-            const f = document.getElementById("workoutForm");
-            f.style.display = f.style.display === "block" ? "none" : "block";
-        }
+.workout-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f97316, #ef4444);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.workout-icon img {
+    width: 22px;
+    height: 22px;
+}
 
-        function updateCalories() {
-            const db = {{ workout_db | tojson }};
-            const selected = document.getElementById("workoutSelect").value;
-            const mins = document.getElementById("durationInput").value;
-            const weight = {{ current_user.weight or 70 }};
+.workout-name {
+    font-weight: 600;
+}
+.workout-info {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
 
-            if (selected && mins) {
-                const per_min = db[selected].calories_per_min;
-                const calories = per_min * mins * (weight / 70);
-                document.getElementById("caloriesOutput").value = Math.round(calories);
-            }
-        }
-    </script>
+/* Delete */
+.trash-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: #9ca3af;
+}
+.trash-btn:hover {
+    color: #ef4444;
+}
+
+/* Bottom nav */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 14px 0;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.15);
+}
+.bottom-nav a {
+    text-decoration: none;
+}
+.bottom-nav button {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #6b7280;
+}
+.bottom-nav button:hover {
+    color: #6366f1;
+}
+</style>
 </head>
 
 <body>
-    <div class="container">
 
-        <h1>Workouts</h1>
+<div class="container">
 
-        <div class="stats">
-            <div class="stat-card">
-                <h3>Total Duration</h3>
-                <div class="value">{{ workouts|sum(attribute='duration_minutes') }}</div>
-                <p>minutes</p>
+    <h1>Workouts 💪</h1>
+    <div id="date"></div>
+
+    <!-- ADD WORKOUT -->
+    <button class="add-btn" id="showFormBtn">+ Add Workout</button>
+
+    <form id="workoutForm" method="POST" action="{{ url_for('workouts.workouts') }}" class="card">
+        <label>Workout Type</label>
+        <select name="workout_type" required>
+            {% for key, workout in workout_db.items() %}
+                <option value="{{ key }}">{{ workout.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Duration (minutes)</label>
+        <input type="number" name="duration" min="1" required>
+
+        <button type="submit" class="submit-btn">Add Workout</button>
+    </form>
+
+    <!-- WORKOUT LIST -->
+    <div class="card">
+        {% for workout in workouts %}
+        <div class="workout-item">
+            <div class="workout-left">
+                <div class="workout-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/2964/2964514.png">
+                </div>
+                <div>
+                    <div class="workout-name">{{ workout.workout_type }}</div>
+                    <div class="workout-info">
+                        {{ workout.duration_minutes }} min • {{ workout.calories_burned }} kcal
+                    </div>
+                </div>
             </div>
-            <div class="stat-card">
-                <h3>Total Burned</h3>
-                <div class="value">{{ workouts|sum(attribute='calories_burned')|round }}</div>
-                <p>calories</p>
-            </div>
+
+            <a href="{{ url_for('workouts.delete_workout', id=workout.id) }}"
+               onclick="return confirm('Delete this workout?')"
+               class="trash-btn">❌</a>
         </div>
-
-        <button class="button" onclick="toggleForm()">+ Log Workout</button>
-
-        <div class="form-container" id="workoutForm">
-            <form method="POST">
-
-                <div class="form-group">
-                    <label>Workout</label>
-                    <select id="workoutSelect" name="workout_type" onchange="updateCalories()">
-                        {% for key, item in workout_db.items() %}
-                            <option value="{{ key }}">{{ item.name }} ({{ item.intensity }})</option>
-                        {% endfor %}
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label>Duration (minutes)</label>
-                    <input type="number" id="durationInput" name="duration" oninput="updateCalories()" required>
-                </div>
-
-                <div class="form-group">
-                    <label>Estimated Calories</label>
-                    <input type="text" id="caloriesOutput" disabled>
-                </div>
-
-                <button class="add-btn" type="submit">Add Workout</button>
-            </form>
-        </div>
-
-        <h2>Workout Log</h2>
-
-        {% for w in workouts %}
-        <div class="workout-card">
-            <button class="delete-btn" onclick="window.location.href='/workouts/delete/{{ w.id }}'">✖</button>
-
-            <h3>{{ w.workout_type }}</h3>
-            <p>Duration: {{ w.duration_minutes }} min</p>
-            <p>Burned: {{ w.calories_burned | round }} cal</p>
-            <small>{{ w.date.strftime('%Y-%m-%d') }}</small>
-        </div>
+        {% else %}
+            <p style="text-align:center;color:#6b7280;">No workouts added yet.</p>
         {% endfor %}
     </div>
 
-    <div class="bottom-nav">
+</div>
+
+<script>
+document.getElementById("showFormBtn").onclick = () => {
+    const form = document.getElementById("workoutForm");
+    form.style.display = form.style.display === "flex" ? "none" : "flex";
+};
+
+document.getElementById("date").textContent =
+    new Date().toLocaleDateString("en-GB", {
+        weekday: "long",
+        month: "long",
+        day: "numeric"
+    });
+</script>
+
+<div class="bottom-nav">
     <a href="{{ url_for('dashboard.dashboard') }}"><button>Dashboard</button></a>
     <a href="{{ url_for('meals.meals') }}"><button>Meals</button></a>
     <a href="{{ url_for('workouts.workouts') }}"><button>Workouts</button></a>
     <a href="{{ url_for('converter.converter') }}"><button>Converter</button></a>
 </div>
-
 
 </body>
 </html>

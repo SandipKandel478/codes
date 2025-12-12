@@ -1,147 +1,245 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Meals Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meals</title>
 
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; }
-        body { min-height: 100vh; background: linear-gradient(to bottom right, #f5f3ff, #eff6ff); padding: 20px; padding-bottom: 70px; }
-        .container { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Poppins", sans-serif;
+}
 
-        h1 { font-size: 2rem; font-weight: 700; text-align: center; margin-bottom: 10px; }
-        #date { font-size: 1rem; color: #6b7280; margin-bottom: 20px; text-align: center; }
+body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #dbeafe, #fce7f3, #ecfeff);
+    padding: 20px;
+    padding-bottom: 90px;
+    color: #1f2937;
+}
 
-        .card { background: white; padding: 20px; border-radius: 25px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
-        .total-cal h2 { font-size: 2rem; margin-bottom: 5px; }
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 80px auto 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
 
-        .meal-item {
-            display: flex; justify-content: space-between; align-items: center;
-            background: #f9f9f9; padding: 10px; border-radius: 15px; margin-bottom: 10px;
-        }
+/* Header */
+h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    text-align: center;
+}
+#date {
+    text-align: center;
+    color: #6b7280;
+}
 
-        .trash-btn { background: none; border: none; cursor: pointer; color: #888; font-size: 1rem; }
-        .trash-btn:hover { color: red; }
+/* Cards */
+.card {
+    background: white;
+    border-radius: 26px;
+    padding: 26px;
+    box-shadow: 0 14px 30px rgba(0,0,0,0.1);
+}
 
-        .add-btn, .submit-btn {
-            width: 100%; padding: 15px; margin-bottom: 10px;
-            font-size: 1rem; font-weight: 600;
-            border-radius: 20px; cursor: pointer;
-        }
+/* Total calories */
+.total-cal {
+    text-align: center;
+}
+.total-cal h2 {
+    font-size: 2.6rem;
+    font-weight: 800;
+}
+.total-cal p {
+    color: #6b7280;
+    font-weight: 500;
+}
 
-        form { display: none; flex-direction: column; gap: 15px; }
-        input, select { padding: 10px; border-radius: 10px; border: 1px solid #ccc; width: 100%; }
-        
-        .submit-btn { background: #7c3aed; color: white; border: none; }
+/* Buttons */
+.add-btn, .submit-btn {
+    width: 100%;
+    padding: 15px;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+}
 
-         /* Bottom navigation */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            background: #fff;
-            display: flex;
-            justify-content: space-around;
-            padding: 10px 0;
-            box-shadow: 0 -4px 12px rgba(0,0,0,0.1);
-            border-top-left-radius: 20px;
-            border-top-right-radius: 20px;
-            z-index: 10;
-        }
-        .bottom-nav button {
-            background: none;
-            border: none;
-            font-size: 1rem;
-            font-weight: 500;
-            color: #6b7280;
-            cursor: pointer;
-            padding: 8px 12px;
-            transition: 0.2s;
-        }
-        .bottom-nav button:hover {
-            color: #8b5cf6;
-        }
-    </style>
+.add-btn {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+}
+
+.submit-btn {
+    background: #22c55e;
+    color: white;
+}
+
+/* Form */
+form {
+    display: none;
+    flex-direction: column;
+    gap: 14px;
+}
+input {
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #d1d5db;
+    font-size: 0.95rem;
+}
+
+/* Meal list */
+.meal-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f9fafb;
+    padding: 14px 18px;
+    border-radius: 18px;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+.meal-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.meal-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #34d399, #059669);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.meal-icon img {
+    width: 22px;
+    height: 22px;
+}
+
+.meal-name {
+    font-weight: 600;
+}
+.meal-cal {
+    font-size: 0.9rem;
+    color: #6b7280;
+}
+
+/* Delete */
+.trash-btn {
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    cursor: pointer;
+    color: #9ca3af;
+}
+.trash-btn:hover {
+    color: #ef4444;
+}
+
+/* Bottom nav */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 14px 0;
+    box-shadow: 0 -8px 24px rgba(0,0,0,0.15);
+}
+.bottom-nav a {
+    text-decoration: none;
+}
+.bottom-nav button {
+    background: none;
+    border: none;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #6b7280;
+}
+.bottom-nav button:hover {
+    color: #6366f1;
+}
+</style>
 </head>
 
 <body>
-    <div class="container">
-        <h1>Meals</h1>
-        <div id="date"></div>
 
-        <!-- Total calories from backend -->
-        <div class="card total-cal">
-            <h2>{{ meals|sum(attribute='calories') }}</h2>
-            <p>Total Calories</p>
-        </div>
+<div class="container">
 
-        <button class="add-btn" id="showFormBtn">+ Add Meal</button>
+    <h1>Meals 🍽️</h1>
+    <div id="date"></div>
 
-        <form id="mealForm" method="POST" action="{{ url_for('meals.meals') }}">
-            <label>Food Name</label>
-            <input type="text" name="food_name" id="foodInput" placeholder="e.g. banana, chicken breast" required>
+    <!-- TOTAL CALORIES -->
+    <div class="card total-cal">
+        <h2>{{ meals|sum(attribute='calories')|round }}</h2>
+        <p>Total Calories</p>
+    </div>
 
-            <div class="form-row">
-                <div>
-                    <label>Calories</label>
-                    <input type="number" id="calories" disabled>
+    <!-- ADD MEAL -->
+    <button class="add-btn" id="showFormBtn">+ Add Meal</button>
+
+    <form id="mealForm" method="POST" action="{{ url_for('meals.meals') }}" class="card">
+        <label>Food Name</label>
+        <input type="text" name="food_name" id="foodInput"
+               placeholder="e.g. banana, chicken breast" required>
+
+        <button type="submit" class="submit-btn">Add Meal</button>
+    </form>
+
+    <!-- MEAL LIST -->
+    <div class="card">
+        {% for meal in meals %}
+        <div class="meal-item">
+            <div class="meal-left">
+                <div class="meal-icon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png">
                 </div>
                 <div>
-                    <label>Protein (g)</label>
-                    <input type="number" id="protein" disabled>
-                </div>
-                <div>
-                    <label>Carbs (g)</label>
-                    <input type="number" id="carbs" disabled>
-                </div>
-                <div>
-                    <label>Fats (g)</label>
-                    <input type="number" id="fats" disabled>
+                    <div class="meal-name">{{ meal.meal_type }}</div>
+                    <div class="meal-cal">{{ meal.calories|round }} kcal</div>
                 </div>
             </div>
 
-            <button type="submit" class="submit-btn">Add Meal</button>
-        </form>
-
-        <!-- Meal List -->
-        <div>
-            {% for meal in meals %}
-                <div class="meal-item">
-                    <div>
-                        <strong>{{ meal.meal_type }}</strong> - {{ meal.calories }} kcal
-                    </div>
-                </div>
-            {% endfor %}
+            <a href="{{ url_for('meals.delete_meal', id=meal.id) }}"
+               onclick="return confirm('Delete this meal?')"
+               class="trash-btn">❌</a>
         </div>
+        {% else %}
+            <p style="text-align:center;color:#6b7280;">No meals added yet.</p>
+        {% endfor %}
     </div>
 
-    <!-- Nutrition Database for JavaScript -->
-    <script>
-        const FOOD_DB = {{ food_db | tojson }};
+</div>
 
-        document.getElementById("showFormBtn").onclick = () => {
-            const form = document.getElementById("mealForm");
-            form.style.display = form.style.display === "flex" ? "none" : "flex";
-        };
+<script>
+document.getElementById("showFormBtn").onclick = () => {
+    const form = document.getElementById("mealForm");
+    form.style.display = form.style.display === "flex" ? "none" : "flex";
+};
 
-        document.getElementById("foodInput").addEventListener("input", function() {
-            let food = this.value.toLowerCase().replace(" ", "_");
+document.getElementById("date").textContent =
+    new Date().toLocaleDateString("en-GB", {
+        weekday: "long",
+        month: "long",
+        day: "numeric"
+    });
+</script>
 
-            if (FOOD_DB[food]) {
-                document.getElementById("calories").value = FOOD_DB[food].calories;
-                document.getElementById("protein").value = FOOD_DB[food].protein;
-                document.getElementById("carbs").value = FOOD_DB[food].carbs;
-                document.getElementById("fats").value = FOOD_DB[food].fats;
-            }
-        });
-
-        // Set date
-        document.getElementById("date").textContent =
-            new Date().toLocaleDateString("en-GB", { weekday: "long", month: "long", day: "numeric" });
-    </script>
-    <div class="bottom-nav">
+<div class="bottom-nav">
     <a href="{{ url_for('dashboard.dashboard') }}"><button>Dashboard</button></a>
     <a href="{{ url_for('meals.meals') }}"><button>Meals</button></a>
     <a href="{{ url_for('workouts.workouts') }}"><button>Workouts</button></a>
